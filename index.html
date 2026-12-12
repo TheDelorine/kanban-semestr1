@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f6fa">
+  <title>Канбан — простой план на день</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <div class="toolbar">
+      <button class="button button-secondary" id="clear-board" type="button">Очистить доску</button>
+    </div>
+    <form class="task-form" id="task-form">
+      <input class="task-input" id="task-input" type="text" maxlength="120" placeholder="Название задачи" autocomplete="off" aria-label="Новая задача">
+      <button class="button button-primary" type="submit">Добавить задачу</button>
+    </form>
+
+    <section class="board" aria-label="Канбан-доска">
+      <section class="column" data-column="todo">
+        <header class="column-header">
+          <h2><span class="column-dot dot-todo"></span>Запланировано <span class="count">0</span></h2>
+        </header>
+        <div class="task-list" id="list-todo"></div>
+      </section>
+      <section class="column" data-column="doing">
+        <header class="column-header">
+          <h2><span class="column-dot dot-doing"></span>В работе <span class="count">0</span></h2>
+        </header>
+        <div class="task-list" id="list-doing"></div>
+      </section>
+      <section class="column" data-column="done">
+        <header class="column-header">
+          <h2><span class="column-dot dot-done"></span>Готово <span class="count">0</span></h2>
+        </header>
+        <div class="task-list" id="list-done"></div>
+      </section>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
